@@ -627,7 +627,11 @@ if corner and uia and MainWindow() then
 end
 Update()
 -- Asks if you want a newer version, when there is one.
-if uia then pcall(function() ffi.load("shell32").ShellExecuteA(nil, "open", FOLDER .. "DavinciSafeZones-Update.exe", nil, nil, 1) end) end
+if MAC then
+    os.execute('/bin/bash "' .. FOLDER .. 'update.sh" > /dev/null 2>&1 &')
+elseif uia then
+    pcall(function() ffi.load("shell32").ShellExecuteA(nil, "open", FOLDER .. "DavinciSafeZones-Update.exe", nil, nil, 1) end)
+end
 disp:RunLoop()
 timer:Stop()
 Forget()

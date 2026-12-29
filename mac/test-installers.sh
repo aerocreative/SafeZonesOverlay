@@ -14,6 +14,7 @@ install dist/DavinciSafeZones.pkg
 cmp DavinciSafeZones.lua "$plugins/DavinciSafeZones.lua"
 for picture in tiktok reels shorts; do cmp "overlays/$picture.png" "$support/DavinciSafeZones/$picture.png"; done
 [ -r "$plugins/DavinciSafeZones.lua" ]
+bash "$support/DavinciSafeZones/update.sh" # does nothing in a build that isn't a release
 [ "$(stat -f %Lp "$plugins")" = 777 ] # other plugins still install here
 [ "$(stat -f %Lp "$support")" = 777 ]
 

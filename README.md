@@ -54,9 +54,9 @@ You'll need to do this once for each Resolve page you use, and again if you resi
 
 ## Update or remove
 
-On Windows, DavinciSafeZones looks on GitHub for a newer version each time you open it, and asks if you want it. Click **Install**, wait for the message that it's done, then close the panel and open it again. **Skip this version** stops it from asking until the next one. The check sends nothing about you or your project.
+DavinciSafeZones looks on GitHub for a newer version each time you open it, and asks if you want it. Click **Install** and let the installer finish, then close the panel and open it again. A Mac asks for your password again. **Skip this version** stops it from asking until the next one. The check sends nothing about you or your project.
 
-Version 1.2.0 and older can't do this. To update those, or the Mac version, run the newer installer and restart Resolve. Your settings stay as they are either way.
+Version 1.2.0 and older can't do this. To update those, run the newer installer and restart Resolve. Your settings stay as they are either way.
 
 To remove it on Windows, go to **Settings > Apps > Installed apps**. On a Mac, open Finder, press Shift-Command-G, paste `/Library/Application Support/Blackmagic Design/DaVinci Resolve` and delete the `DavinciSafeZones` folder and `Workflow Integration Plugins/DavinciSafeZones.lua`.
 

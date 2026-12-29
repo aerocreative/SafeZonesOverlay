@@ -18,7 +18,8 @@ package() {
 resolve=dist/mac/resolve
 mkdir -p "$resolve/Workflow Integration Plugins" "$resolve/DavinciSafeZones"
 cp DavinciSafeZones.lua "$resolve/Workflow Integration Plugins"
-cp overlays/*.png "$resolve/DavinciSafeZones"
+cp overlays/*.png mac/update.sh "$resolve/DavinciSafeZones"
+echo "$version" > "$resolve/DavinciSafeZones/version"
 cp mac/DavinciSafeZones.xml dist/mac
 package DavinciSafeZones "$resolve" "/Library/Application Support/Blackmagic Design/DaVinci Resolve"
 
