@@ -20,6 +20,8 @@ You need DaVinci Resolve Studio on Windows or a Mac. The free version of Resolve
 
 Windows will probably stop you with "Windows protected your PC". The installer isn't signed, because signing certificates cost money. Click **More info**, then **Run anyway**.
 
+If the message says Smart App Control blocked it, there is no such button. That Windows feature can block unsigned apps, and Microsoft gives no way to allow just one. I wouldn't turn it off for this.
+
 To check the file before you run it, open PowerShell in your Downloads folder and type `Get-FileHash DavinciSafeZones-Setup.exe`. You should get the same code that's in the `.sha256` file on the release page. GitHub builds the installer from the code in this repository, and you can read [the build steps](.github/workflows/installer.yml).
 
 ### Mac
