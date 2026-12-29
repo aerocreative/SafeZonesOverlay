@@ -24,7 +24,7 @@ To check the file before you run it, open PowerShell in your Downloads folder an
 
 ### Mac
 
-Nobody has tried the Mac version in Resolve on a real Mac yet. If something looks wrong, please [report it](https://github.com/aerocreative/SafeZonesOverlay/issues).
+The Mac version was tested in Resolve Studio 21.2.2 on macOS 27.3. If something looks wrong, please [report it](https://github.com/aerocreative/SafeZonesOverlay/issues).
 
 1. Download `DavinciSafeZones.pkg` from the [latest release](https://github.com/aerocreative/SafeZonesOverlay/releases/latest).
 2. Open it and follow the steps. It asks for your Mac password, because Resolve's plugins are shared by everyone who uses the Mac.

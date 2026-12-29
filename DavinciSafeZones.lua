@@ -98,10 +98,11 @@ end
 
 local rows = { Spacing = 8 }
 for _, app in ipairs(APPS) do
-    rows[#rows + 1] = ui:CheckBox({ ID = app[1], Text = app[2], Checked = shown[app[1]] or false, Weight = 0 })
+    -- Toggled also comes when a screen reader ticks the box. Clicked doesn't.
+    rows[#rows + 1] = ui:CheckBox({ ID = app[1], Text = app[2], Checked = shown[app[1]] or false, Weight = 0, Events = { Toggled = true } })
 end
 if not MAC then
-    rows[#rows + 1] = ui:CheckBox({ ID = "Snap", Text = "Snap to the viewer", Checked = snap, Weight = 0 })
+    rows[#rows + 1] = ui:CheckBox({ ID = "Snap", Text = "Snap to the viewer", Checked = snap, Weight = 0, Events = { Toggled = true } })
 end
 rows[#rows + 1] = ui:Button({ ID = "LineUp", Text = "Line up with the viewer", Enabled = not snap, Weight = 0 })
 rows[#rows + 1] = ui:Label({ ID = "Status", WordWrap = true, Alignment = { AlignTop = true }, Weight = 1 })
@@ -559,7 +560,7 @@ local function StopFraming()
 end
 
 for _, app in ipairs(APPS) do
-    panel.On[app[1]].Clicked = function()
+    panel.On[app[1]].Toggled = function()
         shown[app[1]] = items[app[1]].Checked or nil
         SaveSettings()
         Update()
@@ -567,7 +568,7 @@ for _, app in ipairs(APPS) do
 end
 
 if not MAC then
-    function panel.On.Snap.Clicked()
+    function panel.On.Snap.Toggled()
         snap = items.Snap.Checked
         SaveSettings()
         StopFraming()
