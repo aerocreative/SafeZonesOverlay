@@ -125,6 +125,7 @@ class SAFE_ZONES_OT_update(bpy.types.Operator):
     def cancel(self, context):
         if self.skip:
             context.preferences.addons[package()].preferences.skip = version
+            context.preferences.is_dirty = True  # or Blender may not save it on closing
 
     def execute(self, context):
         global state
